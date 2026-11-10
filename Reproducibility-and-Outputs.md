@@ -2,7 +2,7 @@
 
 ## Reproducibility principles
 
-To make SCynergy analyses reproducible:
+To make CellSync analyses reproducible:
 
 - set `out_dir` explicitly
 - save intermediate `SingleCellExperiment` objects as `.rds`
@@ -11,7 +11,7 @@ To make SCynergy analyses reproducible:
 
 ## Typical outputs
 
-Depending on workflow choices, SCynergy can generate:
+Depending on workflow choices, CellSync can generate:
 
 - QC plots
 - annotation tables

@@ -2,7 +2,7 @@
 
 ## Variant annotation
 
-SCynergy supports two main annotation layers:
+CellSync supports two main annotation layers:
 
 - `annotate_variants_basic()`: in-R annotation of gene, region, and protein-change fields
 - `add_annovar_annotations()`: optional ANNOVAR-based enrichment when external resources are available

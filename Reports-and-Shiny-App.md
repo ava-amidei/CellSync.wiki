@@ -2,7 +2,7 @@
 
 ## Patient reports
 
-SCynergy includes report-generation utilities designed to reuse analysis outputs rather than rerun the pipeline.
+CellSync includes report-generation utilities designed to reuse analysis outputs rather than rerun the pipeline.
 
 Primary functions:
 

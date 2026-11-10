@@ -1,4 +1,4 @@
-SCynergy Wiki
+CellSync Wiki
 
 - [Home](Home)
 - [Installation and Setup](Installation-and-Setup)

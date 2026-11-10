@@ -3,7 +3,7 @@
 ## Minimal single-sample example
 
 ```r
-library(SCynergy)
+library(CellSync)
 
 res <- run_mm_pipeline(
   h5_dir = "path/to/mission_bio_h5_or_dir",
@@ -52,7 +52,7 @@ clone_res <- infer_clones(
 The introductory vignette uses the package example file:
 
 ```r
-h5_path <- system.file("extdata", "TAP-0000.h5", package = "SCynergy")
+h5_path <- system.file("extdata", "TAP-0000.h5", package = "CellSync")
 ```
 
 ## What to read next

@@ -4,7 +4,7 @@
 
 ```r
 # install.packages("remotes")
-remotes::install_github("ava-amidei/SCYNERGY")
+remotes::install_github("ava-amidei/CellSync")
 ```
 
 ## Local installation
@@ -24,7 +24,7 @@ devtools::load_all()
 
 ## R version
 
-SCynergy depends on R `>= 4.1.0`.
+CellSync depends on R `>= 4.6.0`.
 
 ## Core dependencies
 

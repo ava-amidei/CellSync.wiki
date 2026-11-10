@@ -1,11 +1,11 @@
-Welcome to the SCYNERGY wiki!
-# SCynergy Wiki
+Welcome to the CellSync wiki!
+# CellSync Wiki
 
-SCynergy is an R package for end-to-end single-cell genomics analysis of Mission Bio data. The package centers on `SingleCellExperiment` objects and supports import, quality control, variant annotation, protein and VDJ processing, copy-number analysis, somatic and LOH calling, clone inference, cohort workflows, and report generation.
+CellSync is an R package for end-to-end single-cell genomics analysis of Mission Bio data. The package centers on `SingleCellExperiment` objects and supports import, quality control, variant annotation, protein and VDJ processing, copy-number analysis, somatic and LOH calling, clone inference, cohort workflows, and report generation.
 
 This wiki is organized as a practical reference for users who want to install the package, understand the data model, run analysis workflows, and interpret the outputs.
 
-## What SCynergy provides
+## What CellSync provides
 
 - Import of Mission Bio `.h5` files into `SingleCellExperiment`
 - QC metrics and diagnostic plots
@@ -40,7 +40,7 @@ This wiki is organized as a practical reference for users who want to install th
 
 ## Package scope
 
-SCynergy is designed for analysis workflows that start with Mission Bio H5 files and proceed through biologically interpretable outputs such as somatic variant tables, CNV summaries, clone assignments, enrichment plots, and report-ready figures.
+CellSync is designed for analysis workflows that start with Mission Bio H5 files and proceed through biologically interpretable outputs such as somatic variant tables, CNV summaries, clone assignments, enrichment plots, and report-ready figures.
 
 ## Version
 

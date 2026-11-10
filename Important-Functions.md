@@ -67,6 +67,6 @@ This page groups the most important exported functions by workflow stage. For de
 ## Additional documentation sources
 
 - package README
-- introductory vignette `vignettes/intro-scynergy.Rmd`
+- introductory vignette `vignettes/intro-cellsync.Rmd`
 - function inventory `docs/function_inventory.md`
 - generated `man/` pages

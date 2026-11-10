@@ -2,7 +2,7 @@
 
 ## Analytical design
 
-SCynergy is structured around a simple principle: keep variant-level, cell-level, and modality-specific information synchronized inside one `SingleCellExperiment`, then add biologically meaningful annotations step by step.
+CellSync is structured around a simple principle: keep variant-level, cell-level, and modality-specific information synchronized inside one `SingleCellExperiment`, then add biologically meaningful annotations step by step.
 
 ## Why the workflow order matters
 
@@ -23,7 +23,7 @@ Several downstream analyses rely on tumor versus reference separation. In practi
 
 ## Why outputs are written to disk
 
-SCynergy writes step-specific outputs so that:
+CellSync writes step-specific outputs so that:
 
 - heavy analyses do not need to be rerun for every report
 - cohort workflows can resume from intermediate products
