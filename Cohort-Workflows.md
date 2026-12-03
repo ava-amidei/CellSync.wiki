@@ -28,7 +28,7 @@ cohort_somatic(cnv_dir = file.path(res, "03_cnv"), out_dir = file.path(res, "04_
 cohort_clones(somatic_dir = file.path(res, "04_somatic"), out_dir = file.path(res, "05_clones"))
 ```
 
-Pass the folders explicitly as above. Each function has a default folder, but the defaults do not always chain into the next step.
+The folder names above are the defaults, so the folder arguments can be left out if you set `options(cellsync.results_dir = "results")` first. `cohort_cnv()` reads the cell-typed objects in `02_cell_types`, because the reference cells are its copy-number baseline.
 
 `cohort_rescue_recluster()` re-runs clustering for samples whose cell classification needs another pass. `check_reference_arm()` flags samples whose reference cells are too few or too contaminated to support somatic calling.
 
@@ -50,7 +50,13 @@ cohort_cnv_report(cnv_dir = file.path(res, "03_cnv"), out_dir = file.path(res, "
 cohort_clone_report(clones_dir = file.path(res, "05_clones"), out_dir = file.path(res, "cohort_report", "04_clones"))
 ```
 
-`cohort_report_all()` runs the QC, CNV, genotype-protein and clone reports in one call. It looks for `cnv/`, `somatic/`, `clones/` and `cell_types/` under `results_dir`, so call the individual reports as above when your step folders use the numbered names.
+`cohort_report_all()` runs the QC, CNV, genotype-protein and clone reports in one call, reading the step folders above and writing to `cohort_report/`:
+
+```r
+cohort_report_all(results_dir = res)
+```
+
+To point one report at a different folder, pass it by name, e.g. `cohort_report_all(results_dir = res, cnv_dir = "other/cnv")`. Results folders from older CellSync versions that used unnumbered names (`cnv/`, `somatic/`, `clones/`, `cell_types/`) are still found.
 
 ## Command-line script
 
