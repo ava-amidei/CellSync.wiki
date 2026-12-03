@@ -1,4 +1,3 @@
-Welcome to the CellSync wiki!
 # CellSync Wiki
 
 CellSync is an R package for end-to-end single-cell genomics analysis of Mission Bio data. The package centers on `SingleCellExperiment` objects and supports import, quality control, variant annotation, protein and VDJ processing, copy-number analysis, somatic and LOH calling, clone inference, cohort workflows, and report generation.
@@ -44,4 +43,4 @@ CellSync is designed for analysis workflows that start with Mission Bio H5 files
 
 ## Version
 
-This wiki was generated from package version `0.0.1`.
+This wiki describes CellSync version `0.99.0`. Full function documentation and the vignette are on the [package website](https://ava-amidei.github.io/CellSync/).

@@ -7,12 +7,14 @@
 - [Single-Sample Pipeline](Single-Sample-Pipeline)
 - [Cohort Workflows](Cohort-Workflows)
 - [QC, Protein, and Cell-Type Analysis](QC-Protein-and-Cell-Type-Analysis)
-- [Variant Annotation, Somatic Calling, and LOH](Variant-Annotation-Somatic-and-LOH)
+- [Variant Annotation, Somatic Calling, and LOH](Variant-Annotation-Somatic-Calling-and-LOH)
 - [CNV and Clone Inference](CNV-and-Clone-Inference)
 - [Reports and Shiny App](Reports-and-Shiny-App)
 - [Methods and Analytical Rationale](Methods-and-Analytical-Rationale)
+- [Important Functions](Important-Functions)
 - [Function Reference](Function-Reference)
 - [Reproducibility and Outputs](Reproducibility-and-Outputs)
-- [Publishing the Wiki](Publishing-the-Wiki)
-- [Citation and License](Citation-and-License)
-- [FAQ](FAQ)
+
+---
+
+[Package website](https://ava-amidei.github.io/CellSync/)
