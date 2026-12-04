@@ -2,7 +2,7 @@
 
 Every documented CellSync function, generated from the package help files. For full argument descriptions and examples, see the [reference section of the package website](https://ava-amidei.github.io/CellSync/reference/) or run `?function_name` in R.
 
-## User-facing functions (91)
+## User-facing functions (90)
 
 | Function | Purpose | Arguments | Returns |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Every documented CellSync function, generated from the package help files. For f
 | `infer_cell_types` | Infer cell types using classification workflow | `sce`, `out_dir`, `cfg`, `write_plots`, `protein_normalization`, `verbose`, `vdj_chain`, `...` | list with `sce`, `per_cell`, `cluster_log`, `cluster_plots`, `biology_qc_plot`, and `config`. |
 | `infer_clones` | Infer clones with ADO-aware or simple method | `sce`, `method`, `sample_col`, `class_col`, `tumor_label`, `reference_label`, `somatic_df`, `somatic_path`, `somatic_sample_col`, `somatic_category_col`, `somatic_category_value`, `vaf_assay`, `dp_assay`, `ngt_assay`, `cnv_altExp`, `cnv_assay`, `cnv_chr_col`, `cnv_start_col`, `cnv_end_col`, `d_min`, `analysis_median_dp_min`, `analysis_callable_min`, `calibration_callable_min`, `calibration_alt_present_min`, `median_af_range`, `iqr_af_max`, `cn_neutral_min`, `cn_neutral_max`, `min_ref_cells`, `mu_alpha`, `mu_beta`, `extreme_low`, `extreme_high`, `epsilon`, `rho`, `loh_prior1`, `cn_loh_max`, `cn_amp_min`, `conf_min`, `max_missing_ratio`, `delta_ll_missing_assign`, `delta_ll_merge_threshold`, `min_cells_group`, `small_group_delta_ll`, `cn_neutral_min_frac`, `vaf_gate`, `dp_gate`, `min_variant_prevalence`, `max_k`, `genotype_majority`, `min_clone_frac`, `samples`, `out_dir`, `write_outputs`, `write_plots`, `protein`, `protein_zscore`, `verbose`, `gq_assay`, `gq_min`, `calibration_het_min`, `min_calibration_variants`, `include_vus`, `baseline_clone`, `anchor_free`, `anchor_free_assignment_min`, `cn_fallback`, `cn_fallback_callable_min`, `cn_fallback_min_clone_frac`, `cn_fallback_min_arms`, `cn_fallback_max_k`, `joint_inference`, `clone_candidate_min_cells`, `clone_resolution_jaccard_min`, `clone_defining_variants`, `shared_amplicon_dropout`, `locus_loss`, `locus_loss_min_expected`, `locus_loss_min_frac`, `doublet_filter`, `doublet_depth_ratio`, `doublet_max_frac`, `mixture_flag` | list with `sce` (updated with `colData$clone_id`) and `clone_info`. |
 | `infer_clones_simple` | Infer clones using a simple clustering heuristic | `sce`, `sample_col`, `class_col`, `tumor_label`, `vaf_assay`, `dp_assay`, `vaf_gate`, `dp_gate`, `min_variant_prevalence`, `max_k`, `genotype_majority`, `min_clone_frac`, `verbose` | list with `sce` (updated with `colData$clone_id`) and `clone_info` list containing `cell2clone`, `clone_fractions`, `clone_genotypes`, and `clone_summary`. |
-| `infer_cn_subclones` | Copy-number subclones (losses and LOH) within SNV clones | `sce`, `cell2clone`, `snps`, `sample_col, class_col, reference_label`, `cnv_altExp, count_assay, lr_assay`, `snp_amplicon_col, vaf_assay, dp_assay`, `unassigned_labels`, `chromosomes`, `min_ref_reads`, `min_amplicons`, `loss_cn_range`, `test_loh`, `loh_cn_range`, `loh_frac_range`, `loh_full_imbalance`, `segment_alpha`, `min_cell_amplicon_frac`, `delta_cn_range`, `loh_max_delta_cn`, `min_baf_shift`, `min_group_cells, min_group_frac`, `min_split_half_kappa`, `min_delta_bic`, `min_separation_D` |  |
+| `infer_cn_subclones` | Copy-number subclones (losses and LOH) within SNV clones | `sce`, `cell2clone`, `snps`, `sample_col, class_col, reference_label`, `cnv_altExp, count_assay, lr_assay`, `snp_amplicon_col, vaf_assay, dp_assay`, `unassigned_labels`, `chromosomes`, `min_ref_reads`, `min_amplicons`, `loss_cn_range`, `test_loh`, `loh_cn_range`, `loh_frac_range`, `loh_full_imbalance`, `segment_alpha`, `min_cell_amplicon_frac`, `delta_cn_range`, `loh_max_delta_cn`, `min_baf_shift`, `min_group_cells, min_group_frac`, `min_split_half_kappa`, `min_delta_bic`, `min_separation_D`, `calibrate_on_reference`, `ref_subsamples`, `min_ref_cells`, `ref_max_noise_log2`, `snp_min_depth, snp_het_range, snp_min_ref_cells`, `snp_min_cells, snp_p_max`, `imbalance_background`, `imbalance_background_min_snps`, `loh_min_snps`, `max_depth`, `seed`, `verbose` | A list: `assignments` (one row per cell; `cn_clone` is the final clone, equal to `snv_clone` when not split; groups are `<clone>_cna` = carries the loss/LOH, `<clone>_cnb` = does not; `"unassigned_cn_missing"` when a ... |
 | `is_missing_str` | Detect missing-like strings | `x` | logical vector indicating missing-like entries. |
 | `make_patient_report` | Run a simplified patient report pipeline | `sce`, `h5_dir`, `out_dir`, `run_annovar`, `run_cnv`, `run_somatic`, `run_clones`, `verbose`, `...` | list as returned by `run_mm_pipeline()`. |
 | `make_variant_enrichment_plot` | Make a variant enrichment plot | `plot.df`, `somatic_ratio_threshold`, `label_somatic`, `label_loh`, `facet_ncol`, `label_cols`, `label_prefer_gene_aachange`, `outline_somatic`, `label_max_overlaps`, `loh_panel`, `panel_config_path`, `germline_barrier`, `verbose` | list with `plot` (ggplot object) and `data` (augmented data.frame). |
@@ -83,9 +83,8 @@ Every documented CellSync function, generated from the package help files. For f
 | `qc_run` | Run QC compute and plots | `sce`, `out_dir`, `DP_THRESH`, `GQ_THRESH`, `VAF_THRESH`, `AF_CUTOFF`, `CELL_CALL_RATE_THRESH`, `plot_mode`, `verbose` | list with elements `sce` (updated SingleCellExperiment) and `plot_paths` (named list or NULL). |
 | `read_h5_germline_snps` | Read germline SNP calls from a Tapestri h5 file | `h5_path`, `barcodes`, `amplicons`, `bulk_af_range` | list(vaf, dp, amplicon, id); `vaf`/`dp` are SNP x cell matrices (VAF 0-1). |
 | `render_patient_report` | Render a patient report | `sce`, `sample_id`, `sample_col`, `class_col`, `out_dir`, `output_file`, `report_template`, `variant_plot_df`, `clone_info`, `clone_out_dir`, `clone_plot_path`, `clone_assignments`, `umap_df`, `umap_coords`, `compute_umap`, `cnv_plot_path`, `cnv_plot_dir`, `tx_history`, `verbose`, `render_args` | Invisibly returns a named list of rendered report paths. |
-| `rescue_recluster` | Rescue reclustering for samples with missing silhouette score | `clustered`, `cfg`, `min_cells`, `max_cells`, `force_samples`, `protein_assay`, `rescue_use_pca`, `protein_max_features`, `umap_point_size`, `umap_n_neighbors`, `umap_min_dist`, `filter_low_quality`, `umap_coords`, `vdj_sparsity_correction`, `vdj_sparsity_tumor_seed_frac_min`, `vdj_sparsity_non_seed_frac_min`, `vdj_sparsity_min_seed_total`, `vdj_sparsity_min_tumor_seed_n`, `write_plots`, `verbose`, `...` | list like `assign_cell_types()` plus `silhouette_before`, `silhouette_after`, and `rescued_samples`. |
+| `rescue_recluster` | Rescue reclustering for samples with missing silhouette score | `clustered`, `cfg`, `min_cells`, `max_cells`, `force_samples`, `protein_assay`, `rescue_use_pca`, `protein_max_features`, `umap_point_size`, `umap_n_neighbors`, `umap_min_dist`, `filter_low_quality`, `umap_coords`, `vdj_sparsity_correction`, `vdj_sparsity_tumor_seed_frac_min`, `vdj_sparsity_non_seed_frac_min`, `vdj_sparsity_min_seed_total`, `vdj_sparsity_min_tumor_seed_n`, `write_plots`, `verbose` | list like `assign_cell_types()` plus `silhouette_before`, `silhouette_after`, and `rescued_samples`. |
 | `rescue_recluster_assign` | Rescue assignment for samples with missing silhouette score | `clustered`, `rescue_vis`, `assignment_mode`, `assignment_spec`, `cfg`, `write_plots`, `out_dir`, `protein_assay`, `protein_normalization`, `marker_zscore`, `cluster_id_map`, `save_panel`, `panel_path`, `panel_width`, `panel_height`, `panel_dpi`, `cluster_assay_label`, `vdj_sparsity_correction`, `vdj_sparsity_tumor_seed_frac_min`, `vdj_sparsity_non_seed_frac_min`, `vdj_sparsity_min_seed_total`, `vdj_sparsity_min_tumor_seed_n`, `verbose`, `...` | list like `assign_cell_types()` plus `silhouette_before`, `silhouette_after`, and `rescued_samples`. |
-| `rescue_recluster_no_silhouette` | Rescue reclustering for samples with missing silhouette score | `clustered`, `cfg`, `min_cells`, `max_cells`, `force_samples`, `protein_assay`, `rescue_use_pca`, `protein_max_features`, `umap_point_size`, `umap_n_neighbors`, `umap_min_dist`, `filter_low_quality`, `umap_coords`, `vdj_sparsity_correction`, `vdj_sparsity_tumor_seed_frac_min`, `vdj_sparsity_non_seed_frac_min`, `vdj_sparsity_min_seed_total`, `vdj_sparsity_min_tumor_seed_n`, `write_plots`, `verbose`, `...` | list like `assign_cell_types()` plus `silhouette_before`, `silhouette_after`, and `rescued_samples`. |
 | `rescue_recluster_visualize` | Rescue visualization for samples with missing silhouette score | `clustered`, `cfg`, `min_cells`, `max_cells`, `force_samples`, `protein_assay`, `rescue_use_pca`, `protein_max_features`, `umap_n_neighbors`, `umap_min_dist`, `umap_coords`, `marker_zscore`, `umap_point_size`, `filter_low_quality`, `cluster_id_map`, `cluster_method`, `cluster_k_values`, `kmeans_nstart`, `leiden_k`, `leiden_resolution`, `cluster_embedding`, `vdj_sparsity_correction`, `vdj_sparsity_tumor_seed_frac_min`, `vdj_sparsity_non_seed_frac_min`, `vdj_sparsity_min_seed_total`, `vdj_sparsity_min_tumor_seed_n`, `cluster_assay_label`, `save_panel`, `panel_path`, `panel_width`, `panel_height`, `panel_dpi`, `out_dir`, `verbose` | list with `sce`, `umap`, `clusters`, `plots`, `panel_path`, `silhouette_before`, and `rescued_samples`. |
 | `run_mm_pipeline` | Run end-to-end MM analysis pipeline | `sce`, `h5_dir`, `out_dir`, `run_qc`, `run_basic_annotation`, `run_annovar`, `run_vdj`, `run_protein`, `run_cell_types`, `run_cnv`, `run_somatic`, `run_clones`, `chain_path`, `chain_url`, `genome_from`, `genome_to`, `annovar_db_path`, `annovar_protocols`, `annovar_operations`, `annovar_multianno_path`, `qc_args`, `qc_plot_args`, `annovar_args`, `basic_annotation_args`, `vdj_args`, `protein_args`, `cell_type_args`, `gc_args`, `cnv_args`, `somatic_args`, `clone_args`, `run_cn_subclones`, `cn_subclone_args`, `verbose`, `...` | list containing the updated `sce`, `paths`, and step-specific outputs. |
 | `score_silhouette` | Score silhouette metrics for UMAP embeddings | `umap_df`, `output_dir`, `write_plots`, `verbose` | list with `scores`, `per_cell`, `patient_summary`, `plot_paths`, and `umap_df`. |
@@ -100,14 +99,17 @@ Every documented CellSync function, generated from the package help files. For f
 
 ## Internal helpers (84)
 
-These are exported for advanced use and testing but are not part of the stable interface.
+These are not exported and are not part of the stable interface. They are listed for developers; call one with `CellSync:::name()` if you need it.
 
 | Function | Purpose | Arguments | Returns |
 |---|---|---|---|
+| `%||%` | Null-coalescing helper | `a`, `b` | The value of `a` if not NULL, otherwise `b`. |
+| `cellsync-null-coalesce` | Null-coalescing helper | `a`, `b` | The value of `a` if not NULL, otherwise `b`. |
 | `.assign_cnv_bin_arms` | Assign chromosome arms to CNV bins | `chrom`, `pos`, `arm_boundaries` | character vector of arm labels ("p"/"q") or NA. |
 | `.bb_params_from_error` | Derive beta-binomial parameters from an error table | `error_df`, `keys` | list with numeric vectors `a` and `b` aligned to `keys`. |
 | `.build_hg38_chrom_df` | Build hg38 chromosome layout table | `x_chr`, `include_chrX` | data.frame with chromosome lengths and cumulative offsets. |
 | `.build_umap_plot_df` | Build a plotting data.frame for UMAP panels | `sce`, `cfg`, `umap_coords`, `cluster_id`, `feat`, `marker_zscore` | data.frame with UMAP coordinates, clusters, clonotype, and markers. |
+| `.cap_plot_dims` | Cap plot dimensions | `width`, `height`, `max_width`, `max_height` | list with `width` and `height`. |
 | `.check_unused_dots` | Warn about unused dots | `dots`, `prefixes`, `fn_name` | Invisible NULL. |
 | `.chrom_num_to_chr` | Convert numeric chromosome codes to labels | `chrom_num` | character vector like "chr1", "chrX", "chrY". |
 | `.chrom_to_num` | Convert chromosome labels to numeric codes | `chrom` | integer vector with X->23 and Y->24. |
@@ -117,11 +119,16 @@ These are exported for advanced use and testing but are not part of the stable i
 | `.coerce_cluster_ids_vec` | Coerce cluster IDs to a named vector | `clusters`, `cells` | named integer vector of cluster IDs. |
 | `.coerce_list_arg` | Coerce a list argument | `x`, `name` | list (possibly empty). |
 | `.coerce_umap_coords_df` | Coerce UMAP coordinates to a data.frame | `umap_coords`, `cells` | data.frame with columns `cell`, `UMAP1`, `UMAP2`. |
+| `.cohort_celltype_cfg_from_args` | Build cell-type configuration from args | `args`, `out_dir` | list; configuration list. |
+| `.cohort_sample_id` | Derive a sample identifier from a file path | `path` | character(1) sample identifier. |
+| `.cohort_silhouette_summary` | Compute silhouette summary for tumor/reference labels | `umap_df`, `label_vec` | list with `mean_silhouette`, `status`, `n_cells`, `n_tumor`, and `n_reference`. |
 | `.col_scale_sparse` | Scale columns of a sparse matrix | `M`, `denom`, `multiply` | dgCMatrix with scaled non-zero entries. |
 | `.collect_prefixed_args` | Collect prefixed arguments from dots | `dots`, `prefix` | list of extracted arguments with prefix removed. |
 | `.compute_arm_level_cn` | Compute arm-level copy number summaries | `copy_number_full`, `rd_cnv`, `col_data`, `arm_boundaries` | SummarizedExperiment with a `copy_number` assay per chromosome arm, or NULL if required columns are missing. |
 | `.compute_empty_background_from_h5` | Compute empty protein background from H5 | `h5_path`, `protein_quantile`, `dna_quantile`, `chunk_size`, `max_barcodes`, `feature_reference` | list with `background_matrix`, `empty_barcodes`, and metadata, or NULL. |
 | `.compute_empty_barcodes_from_h5` | Identify empty barcodes from H5 | `h5_path`, `protein_quantile`, `dna_quantile`, `chunk_size` | list with empty barcode indices, totals, and thresholds. |
+| `.compute_pca_from_protein` | Compute per-sample PCA embedding from Protein altExp | `sce`, `cells`, `cfg`, `assay_candidates`, `scale_features` | numeric matrix (cells x 2) with columns `UMAP1` and `UMAP2` (PC1/PC2). |
+| `.compute_umap_from_protein` | Compute per-sample UMAP embedding from Protein altExp | `sce`, `cells`, `cfg`, `assay_candidates`, `scale_features`, `pca_before_umap`, `pca_components` | numeric matrix (cells x 2) with columns `UMAP1` and `UMAP2`. |
 | `.default_loh_panel` | Default LOH gene panel |  | character vector of gene symbols used for LOH labeling. |
 | `.default_panel` | Default somatic gene panel |  | character vector of gene symbols. |
 | `.download_chain_if_needed` | Download and/or decompress a chain file if needed | `chain_src` | character(1) path to a local file. |
@@ -140,6 +147,7 @@ These are exported for advanced use and testing but are not part of the stable i
 | `.in_loh_panel` | Test LOH panel membership | `sym_str`, `loh_panel` | logical(1) indicating whether any symbol is in the LOH panel. |
 | `.in_panel` | Test panel membership | `sym_str`, `panel` | logical(1) indicating whether any symbol is in the panel. |
 | `.is_url` | Test whether a string is an http(s) URL | `x` | logical(1) indicating whether `x` is a URL starting with http:// or https://. |
+| `.load_cohort_objects` | Load cohort objects from a directory | `dir`, `pattern` | named list; each entry has `sce`, `raw`, and `path`. |
 | `.load_panel_config` | Load panel configuration from CSV | `path` | list with elements `panel` and `loh_panel` (character vectors). |
 | `.make_clonotype_group` | Group clonotypes within samples | `clonotype`, `sample` | factor with levels "Primary clonotype", "Other clonotype", "No clonotype". |
 | `.make_cluster_key` | Build sample-specific cluster keys | `sample_vec`, `cluster_id` | character vector of keys like "sample_k01". |
@@ -149,6 +157,7 @@ These are exported for advanced use and testing but are not part of the stable i
 | `.normalize_chr_name` | Normalize chromosome names to UCSC style | `x` | character vector with "chr" prefix. |
 | `.normalize_sce_cellnames` | Normalize SCE cell names | `sce` | SingleCellExperiment with normalized cell names. |
 | `.pick_assay` | Pick first available assay name | `se`, `candidates` | character(1) first matching assay name. |
+| `.protein_matrix_for_embedding` | Build protein feature matrix for embeddings | `sce`, `cells`, `cfg`, `assay_candidates`, `scale_features` | numeric matrix (cells x markers). |
 | `.remap_cluster_ids` | Remap cluster IDs with optional per-sample maps | `cluster_ids`, `sample_vec`, `cluster_id_map` | integer vector of remapped cluster IDs. |
 | `.remap_cluster_ids_simple` | Remap cluster IDs using a named map | `cluster_ids`, `cluster_id_map` | integer vector of remapped cluster IDs. |
 | `.require_pkgs` | Require packages | `pkgs`, `attach` | Invisible TRUE when all packages are available. |
@@ -162,6 +171,7 @@ These are exported for advanced use and testing but are not part of the stable i
 | `.safe_rowdata_vec` | Safely extract a rowData column | `sce_obj`, `candidates`, `default`, `use_rownames` | character vector (length = nrow(sce_obj)). |
 | `.save_umap_panel` | Save UMAP panel plot | `plots`, `cfg`, `path`, `include_final`, `panel_annotation`, `width`, `height`, `dpi` | character(1) path to the saved panel. |
 | `.select_clusters_for_label` | Select clusters for manual labeling | `sel`, `cluster_id`, `sample_vec`, `cluster_key` | logical vector indicating selected cells. |
+| `.short_sample_id` | Normalize sample identifiers for filenames | `x` | character vector with TAP-#### tokens where available. |
 | `.slugify` | Slugify strings | `x`, `replacement` | character vector of slugified values. |
 | `.umap_list_from_input` | Split UMAP coordinates by sample | `umap_coords`, `feat` | list of coordinate matrices keyed by sample. |
 | `.validate_character_scalar` | Validate character scalar | `x`, `name`, `allow_null`, `allow_empty` | Invisible TRUE if validation passes. |
@@ -177,14 +187,3 @@ These are exported for advanced use and testing but are not part of the stable i
 | `.variant_ids_from_rowdata` | Derive variant IDs from rowData | `sce_obj` | character vector of variant IDs (length = nrow(sce_obj)). |
 | `.variant_key_from_rowdata` | Build variant keys from rowData | `sce_obj` | character vector of variant keys (length = nrow(sce_obj)). |
 | `.vmsg` | Emit a message conditionally | `verbose`, `...` | Invisible NULL. |
-| `%||%` | Null-coalescing helper | `a`, `b` | The value of `a` if not NULL, otherwise `b`. |
-| `cellsync-null-coalesce` | Null-coalescing helper | `a`, `b` | The value of `a` if not NULL, otherwise `b`. |
-| `.cap_plot_dims` | Cap plot dimensions | `width`, `height`, `max_width`, `max_height` | list with `width` and `height`. |
-| `.cohort_celltype_cfg_from_args` | Build cell-type configuration from args | `args`, `out_dir` | list; configuration list. |
-| `.cohort_sample_id` | Derive a sample identifier from a file path | `path` | character(1) sample identifier. |
-| `.cohort_silhouette_summary` | Compute silhouette summary for tumor/reference labels | `umap_df`, `label_vec` | list with `mean_silhouette`, `status`, `n_cells`, `n_tumor`, and `n_reference`. |
-| `.compute_pca_from_protein` | Compute per-sample PCA embedding from Protein altExp | `sce`, `cells`, `cfg`, `assay_candidates`, `scale_features` | numeric matrix (cells x 2) with columns `UMAP1` and `UMAP2` (PC1/PC2). |
-| `.compute_umap_from_protein` | Compute per-sample UMAP embedding from Protein altExp | `sce`, `cells`, `cfg`, `assay_candidates`, `scale_features`, `pca_before_umap`, `pca_components` | numeric matrix (cells x 2) with columns `UMAP1` and `UMAP2`. |
-| `.load_cohort_objects` | Load cohort objects from a directory | `dir`, `pattern` | named list; each entry has `sce`, `raw`, and `path`. |
-| `.protein_matrix_for_embedding` | Build protein feature matrix for embeddings | `sce`, `cells`, `cfg`, `assay_candidates`, `scale_features` | numeric matrix (cells x markers). |
-| `.short_sample_id` | Normalize sample identifiers for filenames | `x` | character vector with TAP-#### tokens where available. |
